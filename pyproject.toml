@@ -1,0 +1,48 @@
+[build-system]
+  requires = ["hatchling"]
+  build-backend = "hatchling.build"
+
+[project]
+  name = "deltaforcetradingbot"
+  version = "0.1.0"
+  description = "Number recognition script for game assets"
+  authors = [{ name = "User", email = "user@example.com" }]
+  dependencies = [
+    # Try GPU-enabled OpenCV first, fallback to regular OpenCV
+    "opencv-contrib-python>=4.8.0", # Includes CUDA support when available
+    "numpy>=1.24.0",
+    "loguru>=0.7.0",
+  ]
+  requires-python = ">=3.13"
+
+[dependency-groups]
+  dev = ["pytest>=7.0.0", "black>=23.0.0", "ruff>=0.1.0"]
+
+  [project.scripts]
+    recognize-numbers = "number_recognition:main"
+
+[tool.hatch.build.targets.wheel]
+  packages = ["."]
+  exclude = ["/.git", "/.venv", "__pycache__", "*.pyc"]
+
+[tool.black]
+  line-length = 100
+  target-version = ['py313']
+
+[tool.pytest.ini_options]
+  testpaths = ["tests"]
+  python_files = ["test_*.py"]
+
+[tool.ruff]
+  line-length = 100
+  target-version = "py313"
+
+  [tool.ruff.lint]
+    select = ["E", "F", "W", "C90", "I", "N", "UP", "B", "A", "C4", "T20"]
+    ignore = [
+      "E501",
+      "T201",
+    ] # Line too long (handled by black), print statements
+
+    [tool.ruff.lint.isort]
+      force-single-line = false
